@@ -1,0 +1,11 @@
+# udev rule for Delcom USB HID visual signal indicators (VID 0x0FC5, PID 0xB080).
+#
+# Gives the logged-in desktop user (uaccess) and members of the "plugdev" group
+# read/write access to the hidraw node, so OpenDelcom works without root.
+#
+# Install:
+#   sudo cp udev/99-opendelcom.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then unplug and re-plug the light.
+
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0fc5", ATTRS{idProduct}=="b080", MODE="0660", GROUP="plugdev", TAG+="uaccess"

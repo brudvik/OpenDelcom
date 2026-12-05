@@ -1,0 +1,331 @@
+<!--
+  OpenDelcom Studio visual theme: a dark, glassy look on top of Avalonia's Fluent theme.
+  Colors follow the OpenDelcom brand (assets/icons/opendelcom-mark.svg):
+    green  #19ED71 → #00C951     red  #FF1649 → #FF6447     blue  #08D5ED → #0067F6
+  Surfaces: background #0B0F17, cards #131A26, borders #222B3B, text #E8ECF4.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Typography ===== -->
+    <Style Selector="TextBlock.subtitle">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="#8A94A8" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#E8ECF4" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#7D8799" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#8A94A8" />
+    </Style>
+    <Style Selector="TextBlock.value">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#E8ECF4" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#7D8799" />
+    </Style>
+
+    <!-- ===== Cards ===== -->
+    <Style Selector="Border.card">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#171F2E" Offset="0" />
+                <GradientStop Color="#111723" Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#232D3F" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="22" />
+        <Setter Property="BoxShadow" Value="0 12 32 0 #50000000" />
+    </Style>
+
+    <!-- ===== Connection pill ===== -->
+    <Style Selector="Border.pill">
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="14,7" />
+        <Setter Property="Background" Value="#2A1A20" />
+        <Setter Property="BorderBrush" Value="#4A2630" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Border.pill.connected">
+        <Setter Property="Background" Value="#0E2A1C" />
+        <Setter Property="BorderBrush" Value="#1B5034" />
+    </Style>
+    <Style Selector="Ellipse.dot">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Fill" Value="#FF1649" />
+    </Style>
+    <Style Selector="Ellipse.dot.connected">
+        <Setter Property="Fill" Value="#19ED71" />
+        <Style.Animations>
+            <Animation Duration="0:0:1.6" IterationCount="Infinite">
+                <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+                <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.35" /></KeyFrame>
+                <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- ===== LEDs on the device illustration ===== -->
+    <Style Selector="Border.led">
+        <Setter Property="Width" Value="56" />
+        <Setter Property="Height" Value="56" />
+        <Setter Property="CornerRadius" Value="28" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#22FFFFFF" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.25" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.led.green"><Setter Property="Background" Value="#10261A" /></Style>
+    <Style Selector="Border.led.red"><Setter Property="Background" Value="#2A1116" /></Style>
+    <Style Selector="Border.led.yellow"><Setter Property="Background" Value="#2A2210" /></Style>
+
+    <Style Selector="Border.led.green.on, Border.led.green.flash">
+        <Setter Property="Background">
+            <RadialGradientBrush>
+                <GradientStop Color="#DBFFE9" Offset="0" />
+                <GradientStop Color="#19ED71" Offset="0.45" />
+                <GradientStop Color="#00A142" Offset="1" />
+            </RadialGradientBrush>
+        </Setter>
+        <Setter Property="BoxShadow" Value="0 0 38 12 #9919ED71" />
+    </Style>
+    <Style Selector="Border.led.red.on, Border.led.red.flash">
+        <Setter Property="Background">
+            <RadialGradientBrush>
+                <GradientStop Color="#FFE0E6" Offset="0" />
+                <GradientStop Color="#FF1649" Offset="0.45" />
+                <GradientStop Color="#A30A2A" Offset="1" />
+            </RadialGradientBrush>
+        </Setter>
+        <Setter Property="BoxShadow" Value="0 0 38 12 #99FF1649" />
+    </Style>
+    <Style Selector="Border.led.yellow.on, Border.led.yellow.flash">
+        <Setter Property="Background">
+            <RadialGradientBrush>
+                <GradientStop Color="#FFF5D6" Offset="0" />
+                <GradientStop Color="#FFC23A" Offset="0.45" />
+                <GradientStop Color="#A8740A" Offset="1" />
+            </RadialGradientBrush>
+        </Setter>
+        <Setter Property="BoxShadow" Value="0 0 38 12 #99FFC23A" />
+    </Style>
+    <Style Selector="Border.led.flash">
+        <Style.Animations>
+            <Animation Duration="0:0:0.9" IterationCount="Infinite">
+                <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+                <KeyFrame Cue="45%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+                <KeyFrame Cue="55%"><Setter Property="Opacity" Value="0.18" /></KeyFrame>
+                <KeyFrame Cue="95%"><Setter Property="Opacity" Value="0.18" /></KeyFrame>
+                <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- ===== Color tiles ===== -->
+    <Style Selector="Button.tile">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Height" Value="104" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Background" Value="#1A2232" />
+        <Setter Property="BorderBrush" Value="#283246" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Button.tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#202A3D" />
+        <Setter Property="BorderBrush" Value="#344056" />
+    </Style>
+    <Style Selector="Button.tile:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.97)" />
+    </Style>
+    <Style Selector="Button.tile.green.active /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#0E3322" />
+        <Setter Property="BorderBrush" Value="#19ED71" />
+    </Style>
+    <Style Selector="Button.tile.green.active /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="BoxShadow" Value="0 0 28 2 #5519ED71" /></Style>
+    <Style Selector="Button.tile.red.active /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#3A1219" />
+        <Setter Property="BorderBrush" Value="#FF1649" />
+    </Style>
+    <Style Selector="Button.tile.red.active /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="BoxShadow" Value="0 0 28 2 #55FF1649" /></Style>
+    <Style Selector="Button.tile.yellow.active /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#3A2E10" />
+        <Setter Property="BorderBrush" Value="#FFC23A" />
+    </Style>
+    <Style Selector="Button.tile.yellow.active /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="BoxShadow" Value="0 0 28 2 #55FFC23A" /></Style>
+
+    <Style Selector="Ellipse.swatch">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+    </Style>
+
+    <!-- ===== Buttons ===== -->
+    <Style Selector="Button.primary">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+                <GradientStop Color="#08D5ED" Offset="0" />
+                <GradientStop Color="#0067F6" Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+                <GradientStop Color="#2BE0F3" Offset="0" />
+                <GradientStop Color="#1F7DFA" Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style Selector="Button.ghost">
+        <Setter Property="Background" Value="#1A2232" />
+        <Setter Property="BorderBrush" Value="#2A3448" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#D5DBE6" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="16,9" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#232D41" />
+        <Setter Property="BorderBrush" Value="#3A4660" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Preset buttons: dark with a colored dot -->
+    <Style Selector="Button.preset">
+        <Setter Property="Background" Value="#182030" />
+        <Setter Property="BorderBrush" Value="#263044" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14,11" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.preset:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#202A3D" />
+        <Setter Property="BorderBrush" Value="#3A4660" />
+    </Style>
+
+    <!-- Language segmented control -->
+    <Style Selector="Button.seg">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#8A94A8" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.seg.selected">
+        <Setter Property="Background" Value="#0D3A6B" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.seg.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#11467F" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Effect color chips -->
+    <Style Selector="ToggleButton.chip">
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="Background" Value="#182030" />
+        <Setter Property="BorderBrush" Value="#2A3448" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#AAB3C5" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ToggleButton.chip.green:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#0E3322" />
+        <Setter Property="BorderBrush" Value="#19ED71" />
+        <Setter Property="Foreground" Value="#C9FBE0" />
+    </Style>
+    <Style Selector="ToggleButton.chip.red:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#3A1219" />
+        <Setter Property="BorderBrush" Value="#FF1649" />
+        <Setter Property="Foreground" Value="#FFD5DC" />
+    </Style>
+    <Style Selector="ToggleButton.chip.yellow:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#3A2E10" />
+        <Setter Property="BorderBrush" Value="#FFC23A" />
+        <Setter Property="Foreground" Value="#FFF0C7" />
+    </Style>
+
+    <!-- Button state indicator -->
+    <Style Selector="Border.buttonstate">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="Background" Value="#182030" />
+        <Setter Property="BorderBrush" Value="#263044" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.buttonstate.pressed">
+        <Setter Property="Background" Value="#0D2D55" />
+        <Setter Property="BorderBrush" Value="#0A8CF2" />
+        <Setter Property="BoxShadow" Value="0 0 24 2 #660A8CF2" />
+    </Style>
+
+    <!-- Error bar -->
+    <Style Selector="Border.error">
+        <Setter Property="Background" Value="#3A1219" />
+        <Setter Property="BorderBrush" Value="#7A2533" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <!-- Sliders get the brand blue -->
+    <Style Selector="Slider">
+        <Setter Property="Foreground" Value="#0A8CF2" />
+    </Style>
+
+    <!-- Links in the brand blue -->
+    <Style Selector="HyperlinkButton">
+        <Setter Property="Foreground" Value="#4FB3FF" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="HyperlinkButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="#8FD0FF" />
+    </Style>
+</Styles>

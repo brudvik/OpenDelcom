@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    OpenDelcom Studio: a cross-platform (Windows, Linux, macOS) desktop sample built with Avalonia UI.
+    It shows the OpenDelcom library in use: commands, queries and the event bus.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>OpenDelcom.Studio</RootNamespace>
+    <AssemblyName>OpenDelcomStudio</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\icons\opendelcom.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsPackable>false</IsPackable>
+    <!-- Sample app: public types are fine, and view models expose instance members for binding. -->
+    <NoWarn>$(NoWarn);CA1515;CA1822</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <!-- Brand assets are linked from the repository's assets folder, so they exist in one place only. -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\assets\icons\opendelcom.ico" Link="Assets\opendelcom.ico" />
+    <AvaloniaResource Include="..\..\assets\icons\opendelcom-mark-128.png" Link="Assets\opendelcom-mark-128.png" />
+    <AvaloniaResource Include="..\..\assets\logos\opendelcom-dark-512.png" Link="Assets\opendelcom-dark-512.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenDelcom\OpenDelcom.csproj" />
+  </ItemGroup>
+
+</Project>

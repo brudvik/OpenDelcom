@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>OpenDelcom.Cli</RootNamespace>
+    <AssemblyName>delcom</AssemblyName>
+
+    <!-- Installable with: dotnet tool install -g OpenDelcom.Cli -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>delcom</ToolCommandName>
+    <PackageId>OpenDelcom.Cli</PackageId>
+    <Description>Command-line tool for Delcom USB HID visual signal indicators, built on OpenDelcom.</Description>
+    <PackageTags>delcom;usb;hid;led;cli;tool</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenDelcom\OpenDelcom.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

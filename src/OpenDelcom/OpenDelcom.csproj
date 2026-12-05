@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>OpenDelcom</RootNamespace>
+    <AssemblyName>OpenDelcom</AssemblyName>
+
+    <!-- Every public member must be documented: CS1591 becomes a build error. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Required by the [LibraryImport] source generator for native interop. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+
+    <PackageId>OpenDelcom</PackageId>
+    <Title>OpenDelcom</Title>
+    <Description>Dependency-free .NET library for Delcom USB HID visual signal indicators (USB status/busy lights) on Windows and Linux. Turn colors on and off, flash, cycle, read the button and firmware information. Not affiliated with Delcom Products Inc.</Description>
+    <PackageTags>delcom;usb;hid;led;signal-light;indicator;busylight;status-light</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="OpenDelcom.Tests" />
+  </ItemGroup>
+
+</Project>

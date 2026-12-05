@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/OpenDelcom.Cli/OpenDelcom.Cli.csproj" />
+    <Project Path="samples/OpenDelcom.Studio/OpenDelcom.Studio.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/OpenDelcom/OpenDelcom.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenDelcom.Tests/OpenDelcom.Tests.csproj" />
+  </Folder>
+</Solution>

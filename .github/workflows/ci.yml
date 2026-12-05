@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore OpenDelcom.slnx
+
+      - name: Build
+        run: dotnet build OpenDelcom.slnx -c Release --no-restore
+
+      # Hardware tests skip themselves when no light is attached, as on CI runners.
+      - name: Test
+        run: dotnet test --solution OpenDelcom.slnx -c Release --no-build
+
+  pack:
+    name: Pack NuGet packages
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Pack
+        run: |
+          dotnet pack src/OpenDelcom/OpenDelcom.csproj -c Release -o artifacts
+          dotnet pack samples/OpenDelcom.Cli/OpenDelcom.Cli.csproj -c Release -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/*

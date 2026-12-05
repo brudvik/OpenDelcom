@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [ "OpenDelcom/OpenDelcom.csproj" ]
+        }
+      ],
+      "dest": "api",
+      "properties": { "Configuration": "Release" }
+    }
+  ],
+  "build": {
+    "content": [
+      { "files": [ "*.md", "toc.yml" ] },
+      { "files": [ "api/*.yml", "api/index.md" ] }
+    ],
+    "resource": [
+      { "files": [ "images/**", "favicon.ico" ] },
+      { "src": "../assets/logos", "files": [ "*.svg" ], "dest": "images" }
+    ],
+    "output": "_site",
+    "template": [ "default", "modern" ],
+    "globalMetadata": {
+      "_appName": "OpenDelcom",
+      "_appTitle": "OpenDelcom",
+      "_appLogoPath": "images/opendelcom-dark.svg",
+      "_appFaviconPath": "favicon.ico",
+      "_appFooter": "© 2026 Kjell Arne Brudvik · MIT license · Not affiliated with Delcom Products Inc.",
+      "_enableSearch": true,
+      "_gitContribute": { "repo": "https://github.com/brudvik/OpenDelcom", "branch": "main" }
+    }
+  }
+}
