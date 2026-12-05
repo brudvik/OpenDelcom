@@ -6,7 +6,13 @@ OpenDelcom Studio is a desktop app that shows the library in use. It is built wi
 
 ![OpenDelcom Studio](images/studio-overview.png)
 
-## Run
+## Download or run
+
+Download `OpenDelcom-Studio-<version>-<platform>` from the
+[latest release](https://github.com/brudvik/OpenDelcom/releases/latest) (Windows and Linux, x64 and ARM64).
+It is a single self-contained file, so you do not need to install .NET. On Linux, unpack it and run `./OpenDelcomStudio`.
+
+Or run it from source:
 
 ```sh
 dotnet run --project samples/OpenDelcom.Studio

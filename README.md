@@ -31,6 +31,10 @@ dotnet add package OpenDelcom
 
 On Linux you must install a udev rule once before you can use the light without root. See [Linux setup](docs/linux.md).
 
+**Prefer ready-made apps?** The [latest release](https://github.com/brudvik/OpenDelcom/releases/latest) has
+self-contained downloads of **OpenDelcom Studio** and the **`delcom` CLI** for Windows and Linux (x64 and ARM64).
+You do not need to install .NET to run them.
+
 ## Using the library
 
 ```csharp
@@ -80,6 +84,7 @@ Errors, several lights, all methods and timing limits: see **[Getting started â†
 - [Command-line tool](docs/cli.md) Â· [OpenDelcom Studio](docs/studio.md)
 - API reference: generated from the XML comments with DocFX (`docfx docs/docfx.json --serve`)
 - [Changelog](CHANGELOG.md): what changed in each release
+- [Third-party notices](THIRD-PARTY-NOTICES.md): licenses of the components used by Studio and the downloads
 
 ## Supported hardware
 

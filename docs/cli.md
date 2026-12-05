@@ -9,6 +9,9 @@
 dotnet tool install -g OpenDelcom.Cli
 ```
 
+Or download the self-contained `OpenDelcom-Cli-<version>-<platform>` from the
+[latest release](https://github.com/brudvik/OpenDelcom/releases/latest). You do not need to install .NET.
+
 Or run it from the repository: `dotnet run --project samples/OpenDelcom.Cli -- <command>`.
 
 ## Commands

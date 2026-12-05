@@ -1,52 +1,161 @@
 name: Release
 
-# Publishes OpenDelcom and OpenDelcom.Cli to NuGet when a version tag such as v0.1.0 is pushed.
+# Runs when a version tag such as v0.1.0 is pushed:
+#   1. tests the solution,
+#   2. publishes OpenDelcom and OpenDelcom.Cli to NuGet (trusted publishing, no API key),
+#   3. builds self-contained downloads of OpenDelcom Studio and the delcom CLI for Windows and Linux,
+#      plus a zip with the library DLL, each with README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES,
+#   4. creates the GitHub release with the matching CHANGELOG section as release notes.
 #
-# Uses NuGet trusted publishing (OIDC): no long-lived API key is stored. GitHub issues a signed token
-# for this workflow run, and nuget.org exchanges it for a short-lived API key.
-# Setup (once): on nuget.org, add a trusted publishing policy for owner "brudvik", repository
-# "OpenDelcom" and workflow file "release.yml", and store your nuget.org user name (profile name,
-# not email) as the repository secret NUGET_USER.
+# Run it manually (workflow_dispatch) to rebuild the downloads for an existing tag. NuGet is skipped then.
+#
+# Trusted publishing setup (once): on nuget.org, add a policy for owner "brudvik", repository
+# "OpenDelcom", workflow "release.yml", and store the nuget.org profile name as the secret NUGET_USER.
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to attach the downloads to (e.g. v0.1.0)
+        required: true
 
 permissions:
-  contents: write   # create the GitHub release
-  id-token: write   # request the OIDC token for NuGet trusted publishing
+  contents: read
+
+env:
+  TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+  DOTNET_NOLOGO: true
 
 jobs:
-  release:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet test --solution OpenDelcom.slnx -c Release
 
+  nuget:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # OIDC token for NuGet trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Pack
+        run: |
+          VERSION="${TAG#v}"
+          dotnet pack src/OpenDelcom/OpenDelcom.csproj -c Release -o nuget -p:Version=$VERSION
+          dotnet pack samples/OpenDelcom.Cli/OpenDelcom.Cli.csproj -c Release -o nuget -p:Version=$VERSION
+      - name: NuGet login (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Push to NuGet
+        run: dotnet nuget push "nuget/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-nuget
+          path: nuget/*
+
+  binaries:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [win-x64, win-arm64, linux-x64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
 
-      - name: Version from tag
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-
-      - name: Test
-        run: dotnet test --solution OpenDelcom.slnx -c Release
-
-      - name: Pack
+      - name: Publish Studio and CLI (${{ matrix.rid }})
         run: |
-          dotnet pack src/OpenDelcom/OpenDelcom.csproj -c Release -o artifacts -p:Version=$VERSION
-          dotnet pack samples/OpenDelcom.Cli/OpenDelcom.Cli.csproj -c Release -o artifacts -p:Version=$VERSION
+          VERSION="${TAG#v}"
+          COMMON="-c Release -r ${{ matrix.rid }} --self-contained -p:Version=$VERSION -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=none"
+          dotnet publish samples/OpenDelcom.Studio $COMMON -p:IncludeNativeLibrariesForSelfExtract=true -o out/studio
+          dotnet publish samples/OpenDelcom.Cli    $COMMON -p:PublishTrimmed=true -o out/cli
 
-      - name: NuGet login (trusted publishing)
-        id: nuget
-        uses: NuGet/login@v1
+      - name: Package
+        run: |
+          VERSION="${TAG#v}"
+          mkdir -p dist
+          for app in studio cli; do
+            dir=out/$app
+            find $dir -name '*.pdb' -delete; find $dir -name '*.xml' -delete
+            cp README.md LICENSE CHANGELOG.md THIRD-PARTY-NOTICES.md $dir/
+            name=$([ $app = studio ] && echo OpenDelcom-Studio || echo OpenDelcom-Cli)-$VERSION-${{ matrix.rid }}
+            case "${{ matrix.rid }}" in
+              win-*)   (cd $dir && zip -qr ../../dist/$name.zip .) ;;
+              linux-*) cp udev/99-opendelcom.rules $dir/
+                       chmod +x $dir/OpenDelcomStudio $dir/delcom 2>/dev/null || true
+                       tar -czf dist/$name.tar.gz -C $dir . ;;
+            esac
+          done
+
+      - name: Library zip
+        if: matrix.rid == 'linux-x64'
+        run: |
+          VERSION="${TAG#v}"
+          dotnet build src/OpenDelcom -c Release -p:Version=$VERSION -o out/lib/lib/net10.0
+          cp README.md LICENSE CHANGELOG.md THIRD-PARTY-NOTICES.md out/lib/
+          cp -r udev out/lib/
+          (cd out/lib && zip -qr ../../dist/OpenDelcom-$VERSION-library.zip .)
+
+      - uses: actions/upload-artifact@v4
         with:
-          user: ${{ secrets.NUGET_USER }}
+          name: dist-${{ matrix.rid }}
+          path: dist/*
 
-      - name: Push to NuGet
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+  release:
+    needs: [nuget, binaries]
+    if: always() && needs.binaries.result == 'success' && (needs.nuget.result == 'success' || needs.nuget.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+
+      - name: Release notes from CHANGELOG
+        run: |
+          VERSION="${TAG#v}"
+          awk -v v="$VERSION" 'index($0, "## [" v "]") == 1 {f=1; next} /^## \[/ {if (f) exit} f' CHANGELOG.md > notes.md
+          cat >> notes.md <<EOF
+
+          ## Downloads
+
+          | | Windows | Linux |
+          |---|---|---|
+          | **OpenDelcom Studio** (desktop app) | \`OpenDelcom-Studio-$VERSION-win-x64.zip\` · \`win-arm64\` | \`OpenDelcom-Studio-$VERSION-linux-x64.tar.gz\` · \`linux-arm64\` |
+          | **delcom** (CLI) | \`OpenDelcom-Cli-$VERSION-win-x64.zip\` · \`win-arm64\` | \`OpenDelcom-Cli-$VERSION-linux-x64.tar.gz\` · \`linux-arm64\` |
+          | **Library** | \`OpenDelcom-$VERSION-library.zip\`, or \`dotnet add package OpenDelcom --version $VERSION\` | |
+
+          The apps are self-contained: no .NET installation needed. On Linux, install the included udev rule first
+          (see [Linux setup](https://github.com/brudvik/OpenDelcom/blob/main/docs/linux.md)).
+          Third-party licenses are in \`THIRD-PARTY-NOTICES.md\` in every download.
+          EOF
+          cat notes.md
 
       - name: GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*
-          generate_release_notes: true
+          tag_name: ${{ env.TAG }}
+          name: OpenDelcom ${{ env.TAG }}
+          body_path: notes.md
+          files: dist/*
+          fail_on_unmatched_files: true

@@ -23,6 +23,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - OpenDelcom Studio, a cross-platform Avalonia desktop app in English and Norwegian.
 - Documentation: getting started, architecture, protocol reference (with hardware-verified details), Linux setup,
   CLI and Studio guides. DocFX API reference.
+- Release downloads on GitHub: self-contained OpenDelcom Studio and `delcom` CLI for Windows (x64, ARM64) and
+  Linux (x64, ARM64), plus a library zip. Each includes README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES.
+- `THIRD-PARTY-NOTICES.md` listing the components and licenses used by Studio and the self-contained downloads.
 
 [Unreleased]: https://github.com/brudvik/OpenDelcom/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/brudvik/OpenDelcom/releases/tag/v0.1.0
