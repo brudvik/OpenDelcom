@@ -1,13 +1,19 @@
 name: Release
 
-# Publishes to NuGet when a version tag such as v0.1.0 is pushed.
-# Requires the repository secret NUGET_API_KEY.
+# Publishes OpenDelcom and OpenDelcom.Cli to NuGet when a version tag such as v0.1.0 is pushed.
+#
+# Uses NuGet trusted publishing (OIDC): no long-lived API key is stored. GitHub issues a signed token
+# for this workflow run, and nuget.org exchanges it for a short-lived API key.
+# Setup (once): on nuget.org, add a trusted publishing policy for owner "brudvik", repository
+# "OpenDelcom" and workflow file "release.yml", and store your nuget.org user name (profile name,
+# not email) as the repository secret NUGET_USER.
 on:
   push:
     tags: ['v*.*.*']
 
 permissions:
-  contents: write
+  contents: write   # create the GitHub release
+  id-token: write   # request the OIDC token for NuGet trusted publishing
 
 jobs:
   release:
@@ -30,8 +36,14 @@ jobs:
           dotnet pack src/OpenDelcom/OpenDelcom.csproj -c Release -o artifacts -p:Version=$VERSION
           dotnet pack samples/OpenDelcom.Cli/OpenDelcom.Cli.csproj -c Release -o artifacts -p:Version=$VERSION
 
+      - name: NuGet login (trusted publishing)
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push to NuGet
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: GitHub release
         uses: softprops/action-gh-release@v2
